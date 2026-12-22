@@ -1,0 +1,67 @@
+name: Publish Mutara APT Repository
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '0 3 * * *'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-apt-repo
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-22.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install APT & GPG packaging tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends dpkg-dev apt-utils gnupg curl binutils python3
+
+      - name: Import Mutara archive signing key
+        env:
+          MUTARA_GPG_PRIVATE_KEY: ${{ secrets.MUTARA_GPG_PRIVATE_KEY }}
+        run: |
+          mkdir -p "${RUNNER_TEMP}/gnupg"
+          chmod 700 "${RUNNER_TEMP}/gnupg"
+          echo "GNUPGHOME=${RUNNER_TEMP}/gnupg" >> "$GITHUB_ENV"
+          printf '%s\n' "${MUTARA_GPG_PRIVATE_KEY}" | gpg --homedir "${RUNNER_TEMP}/gnupg" --batch --import
+          gpg --homedir "${RUNNER_TEMP}/gnupg" --list-secret-keys --with-colons
+
+      - name: Sync verified Jammy .deb packages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/sync-releases.py
+
+      - name: Build and sign APT metadata
+        run: python3 scripts/build-apt-repo.py
+
+      - name: Verify signed InRelease metadata
+        run: |
+          gpgv --keyring site/mutara-archive-keyring.gpg site/dists/stable/InRelease
+          gpgv --keyring site/mutara-archive-keyring.gpg site/dists/jammy/InRelease
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

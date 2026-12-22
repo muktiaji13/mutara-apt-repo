@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MutaraOS Official APT Repository</title>
+  <style>
+    :root {
+      --bg-base: #0B0F19;
+      --bg-surface: #111827;
+      --bg-elevated: #182235;
+      --accent: #2563EB;
+      --cyan: #06B6D4;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+      --border: #1E293B;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg-base);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 32px 20px; }
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    h1 { margin: 0 0 8px; font-size: 24px; }
+    h2 { margin: 0 0 12px; font-size: 16px; color: var(--cyan); }
+    p, li { color: var(--muted); font-size: 14px; }
+    pre {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      overflow-x: auto;
+      color: var(--text);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    th { color: var(--muted); font-weight: 600; }
+    code { color: var(--cyan); font-family: "JetBrains Mono", monospace; }
+    a { color: #3B82F6; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>MutaraOS Official APT Repository</h1>
+      <p>Signed Debian/Ubuntu 22.04 (Jammy, GLIBC &lt;= 2.35) binary packages for the MutaraOS ecosystem.</p>
+      <pre>curl -4fsSL https://muktiaji13.github.io/mutara-apt-repo/install-repo.sh | sudo bash
+sudo apt update
+sudo apt install mutara-app-center mutara-control-center</pre>
+    </div>
+    <div class="card">
+      <h2>Available Packages</h2>
+      <table>
+        <thead>
+          <tr><th>Package</th><th>Component</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>mutara-control-center</code></td><td>main</td><td>Native GTK4 Control Center, System Tuner, and Pack Manager</td></tr>
+          <tr><td><code>mutara-app-center</code></td><td>main</td><td>Unified GTK4 App Center for APT, Mutara Repo, Flatpak, and .deb</td></tr>
+          <tr><td><code>mutara-remote</code></td><td>main</td><td>Native GTK4 remote desktop client and host service</td></tr>
+          <tr><td><code>mutara-files</code></td><td>main</td><td>Optional lightweight GTK4 file manager</td></tr>
+          <tr><td><code>mutara-pterodactyl</code></td><td>main</td><td>On-demand Pterodactyl Panel and Wings desktop controller</td></tr>
+          <tr><td><code>rust-gravity</code></td><td>main</td><td>Lightweight desktop UI companion for Google Antigravity CLI</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h2>Verification</h2>
+      <p>Keyring: <a href="./mutara-archive-keyring.gpg">mutara-archive-keyring.gpg</a> | Distributions: <code>stable</code>, <code>jammy</code></p>
+    </div>
+  </div>
+</body>
+</html>

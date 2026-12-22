@@ -1,0 +1,58 @@
+{
+  "apt_origin": "MutaraOS",
+  "apt_label": "Mutara Official APT Repository",
+  "apt_codenames": ["stable", "jammy"],
+  "apt_components": ["main"],
+  "architectures": ["amd64"],
+  "packages": [
+    {
+      "name": "mutara-control-center",
+      "repo": "muktiaji13/mutara-system",
+      "description": "MutaraOS native GTK4 Control Center, System Tuner, and Pack/Update Manager",
+      "section": "admin",
+      "asset_pattern": "mutara-control-center_*_amd64.deb",
+      "checksum_asset": "SHA256SUMS"
+    },
+    {
+      "name": "mutara-app-center",
+      "repo": "muktiaji13/mutara-app-center",
+      "description": "MutaraOS unified GTK4 App Center for APT, Mutara Repo, Flatpak, and local .deb packages",
+      "section": "admin",
+      "asset_pattern": "mutara-app-center_*_amd64.deb",
+      "checksum_asset": "SHA256SUMS"
+    },
+    {
+      "name": "mutara-remote",
+      "repo": "muktiaji13/mutara-remote",
+      "description": "Mutara Remote native GTK4 remote desktop client and X11/Wayland host",
+      "section": "net",
+      "asset_pattern": "mutara-remote_*_amd64.deb",
+      "checksum_asset": "SHA256SUMS"
+    },
+    {
+      "name": "mutara-files",
+      "repo": "muktiaji13/mutara-files",
+      "description": "Mutara Files optional lightweight GTK4 file manager (Dolphin is pre-installed by default)",
+      "section": "utils",
+      "asset_pattern": "mutara-files_*_amd64.deb",
+      "checksum_asset": "SHA256SUMS"
+    },
+    {
+      "name": "rust-gravity",
+      "repo": "muktiaji13/rustgravity",
+      "description": "RustGravity ultra-lightweight desktop UI for Google Antigravity CLI",
+      "section": "devel",
+      "asset_pattern": "RustGravity_*_amd64.deb",
+      "checksum_asset": "SHA256SUMS.txt"
+    }
+  ],
+  "static_packages": [
+    {
+      "name": "mutara-pterodactyl",
+      "version": "0.3.0",
+      "description": "Mutara Pterodactyl native GTK4 Panel and Wings controller (on-demand local stack)",
+      "section": "admin",
+      "pool_relpath": "main/m/mutara-pterodactyl/mutara-pterodactyl_0.3.0_amd64.deb"
+    }
+  ]
+}
