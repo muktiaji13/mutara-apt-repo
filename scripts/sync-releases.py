@@ -133,38 +133,62 @@ def main() -> int:
         pattern = pkg["asset_pattern"]
         checksum_name = pkg.get("checksum_asset")
 
-        api_url = f"https://api.github.com/repos/{repo}/releases/latest"
-        rel = json.loads(
+        api_url = f"https://api.github.com/repos/{repo}/releases?per_page=10"
+        releases = json.loads(
             curl_get(api_url, headers=["Accept: application/vnd.github+json"]).decode("utf-8")
         )
-        assets = rel.get("assets", [])
-        deb_asset = next((a for a in assets if fnmatch.fnmatch(a["name"], pattern)), None)
-        if deb_asset is None:
-            raise RuntimeError(f"No release asset matching '{pattern}' in {repo} ({rel.get('tag_name')})")
-
-        checksum_map: dict[str, str] = {}
-        if checksum_name:
-            cs_asset = next((a for a in assets if a["name"] == checksum_name), None)
-            if cs_asset is not None:
-                cs_raw = curl_get(cs_asset["browser_download_url"]).decode("utf-8", errors="replace")
-                checksum_map = parse_checksums(cs_raw)
+        releases = [r for r in releases if not r.get("draft")]
+        if not releases:
+            raise RuntimeError(f"No published releases found in {repo}")
 
         prefix = f"lib{name[3]}" if name.startswith("lib") and len(name) > 3 else name[0]
         target_dir = POOL_DIR / "main" / prefix / name
         target_dir.mkdir(parents=True, exist_ok=True)
-        dest_deb = target_dir / deb_asset["name"]
-        print(f"[sync] Downloading {name} ({rel.get('tag_name')}): {deb_asset['name']}")
-        curl_get(deb_asset["browser_download_url"], dest=dest_deb)
 
-        actual_sha = sha256_file(dest_deb)
-        if deb_asset["name"] in checksum_map:
-            expected_sha = checksum_map[deb_asset["name"]]
-            if actual_sha != expected_sha:
-                raise RuntimeError(
-                    f"SHA256 mismatch for {deb_asset['name']}: expected {expected_sha}, got {actual_sha}"
+        selected = None
+        last_err = None
+        for rel in releases:
+            assets = rel.get("assets", [])
+            deb_asset = next((a for a in assets if fnmatch.fnmatch(a["name"], pattern)), None)
+            if deb_asset is None:
+                continue
+
+            checksum_map: dict[str, str] = {}
+            if checksum_name:
+                cs_asset = next((a for a in assets if a["name"] == checksum_name), None)
+                if cs_asset is not None:
+                    cs_raw = curl_get(cs_asset["browser_download_url"]).decode("utf-8", errors="replace")
+                    checksum_map = parse_checksums(cs_raw)
+
+            dest_deb = target_dir / deb_asset["name"]
+            print(f"[sync] Downloading {name} ({rel.get('tag_name')}): {deb_asset['name']}")
+            curl_get(deb_asset["browser_download_url"], dest=dest_deb)
+
+            actual_sha = sha256_file(dest_deb)
+            if deb_asset["name"] in checksum_map:
+                expected_sha = checksum_map[deb_asset["name"]]
+                if actual_sha != expected_sha:
+                    dest_deb.unlink(missing_ok=True)
+                    raise RuntimeError(
+                        f"SHA256 mismatch for {deb_asset['name']}: expected {expected_sha}, got {actual_sha}"
+                    )
+
+            try:
+                verify_deb_hygiene_and_abi(dest_deb, name)
+                selected = (dest_deb, actual_sha)
+                break
+            except RuntimeError as exc:
+                last_err = exc
+                dest_deb.unlink(missing_ok=True)
+                print(
+                    f"[sync] Skipping {deb_asset['name']} ({rel.get('tag_name')}): {exc}; checking previous Jammy-compatible release..."
                 )
 
-        verify_deb_hygiene_and_abi(dest_deb, name)
+        if selected is None:
+            raise RuntimeError(
+                f"No Jammy-compatible (GLIBC <= 2.35) release asset matching '{pattern}' in {repo}: {last_err}"
+            )
+        dest_deb, actual_sha = selected
         synced.append({"name": name, "file": dest_deb.name, "sha256": actual_sha, "source": repo})
 
     for spkg in manifest.get("static_packages", []):

@@ -12,9 +12,9 @@ sudo apt install mutara-app-center mutara-control-center
 
 ## Included Packages
 
-- `mutara-control-center` — Native GTK4 Control Center & System Tuner
-- `mutara-app-center` — Unified GTK4 App Center
-- `mutara-remote` — Native GTK4 Remote Desktop Client & Host
-- `mutara-files` — Optional lightweight GTK4 File Manager
-- `mutara-pterodactyl` — On-Demand Local Pterodactyl Controller
-- `rust-gravity` — Lightweight UI for Google Antigravity CLI
+- `mutara-control-center` - Native GTK4 Control Center & System Tuner
+- `mutara-app-center` - Unified GTK4 App Center
+- `mutara-remote` - Native GTK4 Remote Desktop Client & Host
+- `mutara-files` - Optional lightweight GTK4 File Manager
+- `mutara-pterodactyl` - On-Demand Local Pterodactyl Controller
+- `rust-gravity` - Lightweight UI for Google Antigravity CLI
