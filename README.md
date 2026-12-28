@@ -5,7 +5,7 @@ Signed APT repository serving native Jammy-compatible (`amd64`, `GLIBC <= 2.35`)
 ## Quick Setup
 
 ```bash
-curl -4fsSL https://muktiaji13.github.io/mutara-apt-repo/install-repo.sh | sudo bash
+curl -4fsSL https://apt.mutaras.my.id/install-repo.sh | sudo bash
 sudo apt update
 sudo apt install mutara-app-center mutara-control-center
 ```
