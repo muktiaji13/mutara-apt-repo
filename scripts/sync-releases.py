@@ -133,7 +133,7 @@ def main() -> int:
         pattern = pkg["asset_pattern"]
         checksum_name = pkg.get("checksum_asset")
 
-        api_url = f"https://api.github.com/repos/{repo}/releases?per_page=10"
+        api_url = f"https://api.github.com/repos/{repo}/releases?per_page=30"
         releases = json.loads(
             curl_get(api_url, headers=["Accept: application/vnd.github+json"]).decode("utf-8")
         )
