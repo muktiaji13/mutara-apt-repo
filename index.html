@@ -60,9 +60,9 @@
     <div class="card">
       <h1>MutaraOS Official APT Repository</h1>
       <p>Signed Debian/Ubuntu 22.04 (Jammy, GLIBC &lt;= 2.35) binary packages for the MutaraOS ecosystem.</p>
-      <pre>curl -4fsSL https://muktiaji13.github.io/mutara-apt-repo/install-repo.sh | sudo bash
+      <pre>curl -4fsSL https://apt.mutaras.my.id/install-repo.sh | sudo bash
 sudo apt update
-sudo apt install mutara-app-center mutara-control-center</pre>
+sudo apt install mutara-desktop mutara-app-center mutara-control-center</pre>
     </div>
     <div class="card">
       <h2>Available Packages</h2>
@@ -71,6 +71,7 @@ sudo apt install mutara-app-center mutara-control-center</pre>
           <tr><th>Package</th><th>Component</th><th>Description</th></tr>
         </thead>
         <tbody>
+          <tr><td><code>mutara-desktop</code></td><td>main</td><td>MutaraOS Slate and Frosted Glass themes, OSD daemon, Dolphin tooltip hook, and TinyDroid X11 viewer</td></tr>
           <tr><td><code>mutara-control-center</code></td><td>main</td><td>Native GTK4 Control Center, System Tuner, and Pack Manager</td></tr>
           <tr><td><code>mutara-app-center</code></td><td>main</td><td>Unified GTK4 App Center for APT, Mutara Repo, Flatpak, and .deb</td></tr>
           <tr><td><code>mutara-remote</code></td><td>main</td><td>Native GTK4 remote desktop client and host service</td></tr>

@@ -3,7 +3,7 @@
 # Configures the official MutaraOS APT repository on Ubuntu 22.04+ / MutaraOS
 set -euo pipefail
 
-REPO_URL="${MUTARA_APT_URL:-https://muktiaji13.github.io/mutara-apt-repo}"
+REPO_URL="${MUTARA_APT_URL:-https://apt.mutaras.my.id}"
 KEYRING_DEST="/usr/share/keyrings/mutara-archive-keyring.gpg"
 LIST_DEST="/etc/apt/sources.list.d/mutara.list"
 

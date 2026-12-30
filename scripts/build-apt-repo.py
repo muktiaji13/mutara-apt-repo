@@ -126,7 +126,7 @@ def main() -> int:
             check=True,
         )
 
-    for static_file in ("index.html", "install-repo.sh", "README.md"):
+    for static_file in ("CNAME", "index.html", "install-repo.sh", "README.md"):
         src = ROOT / static_file
         if src.is_file():
             shutil.copy2(src, SITE_DIR / static_file)
