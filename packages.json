@@ -56,10 +56,10 @@
   "static_packages": [
     {
       "name": "mutara-desktop",
-      "version": "0.5.0-2",
+      "version": "0.5.0-3",
       "description": "MutaraOS Slate and Frosted Glass desktop environment, OSD, Dolphin tooltip hook, and TinyDroid X11 bridge",
       "section": "x11",
-      "pool_relpath": "main/m/mutara-desktop/mutara-desktop_0.5.0-2_amd64.deb"
+      "pool_relpath": "main/m/mutara-desktop/mutara-desktop_0.5.0-3_amd64.deb"
     },
     {
       "name": "mutara-pterodactyl",
